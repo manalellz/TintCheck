@@ -84,9 +84,14 @@ fun NavGraph() {
         composable(Routes.RESULT) {
             ResultScreen(
                 viewModel = analysisViewModel,
-                onDone = {
-                    nav.navigate(Routes.HOME) {
-                        popUpTo(Routes.HOME) { inclusive = true }
+                onAnalyzeAnother = {
+                    nav.navigate(Routes.CAPTURE) {
+                        popUpTo(Routes.HOME)
+                    }
+                },
+                onSaveToHistory = {
+                    nav.navigate(Routes.HISTORY) {
+                        popUpTo(Routes.HOME)
                     }
                 }
             )

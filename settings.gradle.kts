@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TintVision"
+rootProject.name = "TintCheck"
 include(":app")
  

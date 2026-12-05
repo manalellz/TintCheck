@@ -2,18 +2,19 @@ package com.example.tintvision.ui.theme
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-
-private val DarkColors = darkColorScheme(
-    primary = Cyan,
-    onPrimary = Background,
-    background = Background,
-    onBackground = androidx.compose.ui.graphics.Color.White,
-    surface = Surface,
-    onSurface = androidx.compose.ui.graphics.Color.White,
-    onSurfaceVariant = OnSurfaceVariant
-)
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun TintVisionTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = DarkColors, content = content)
+    val violetNeon = AppAppearance.isVioletNeon
+    val colors = darkColorScheme(
+        primary = if (violetNeon) NeonViolet else Color(0xFF8A78A8),
+        onPrimary = Background,
+        background = Background,
+        onBackground = Color.White,
+        surface = Surface,
+        onSurface = Color.White,
+        onSurfaceVariant = OnSurfaceVariant
+    )
+    MaterialTheme(colorScheme = colors, content = content)
 }

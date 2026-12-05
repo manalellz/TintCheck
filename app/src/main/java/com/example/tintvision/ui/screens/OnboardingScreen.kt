@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
@@ -47,23 +48,31 @@ private data class OnboardPage(
     val description: String
 )
 
-private val pages = listOf(
-    OnboardPage(
-        R.drawable.onboarding_1, R.drawable.icon_camera, "Capture ", "Easily",
-        "Take a photo of your car\nwindow or choose from\nyour gallery."
-    ),
-    OnboardPage(
-        R.drawable.onboarding_2, R.drawable.icon_brain, "Analyze with ", "AI",
-        "Our advanced AI\ninstantly detects the tint\nand estimates the VLT."
-    ),
-    OnboardPage(
-        R.drawable.onboarding_3, R.drawable.icon_shield, "Know Your ", "Tint",
-        "Discover your VLT\nand ensure compliance\nwith confidence."
-    )
-)
-
 @Composable
 fun OnboardingScreen(onFinished: () -> Unit) {
+    val pages = listOf(
+        OnboardPage(
+            R.drawable.onboarding_1,
+            R.drawable.icon_camera,
+            stringResource(R.string.onboarding_capture_title),
+            stringResource(R.string.onboarding_capture_highlight),
+            stringResource(R.string.onboarding_capture_description)
+        ),
+        OnboardPage(
+            R.drawable.onboarding_2,
+            R.drawable.icon_brain,
+            stringResource(R.string.onboarding_ai_title),
+            stringResource(R.string.onboarding_ai_highlight),
+            stringResource(R.string.onboarding_ai_description)
+        ),
+        OnboardPage(
+            R.drawable.onboarding_3,
+            R.drawable.icon_shield,
+            stringResource(R.string.onboarding_tint_title),
+            stringResource(R.string.onboarding_tint_highlight),
+            stringResource(R.string.onboarding_tint_description)
+        )
+    )
     val pagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
     val isLast = pagerState.currentPage == pages.lastIndex
@@ -108,7 +117,9 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = if (isLast) "Get Started" else "Next",
+                        text = stringResource(
+                            if (isLast) R.string.get_started else R.string.next
+                        ),
                         color = Background,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
@@ -132,7 +143,12 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                 .statusBarsPadding()
                 .padding(end = 8.dp)
         ) {
-            Text("Skip", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(
+                stringResource(R.string.skip),
+                color = Color.White,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold
+            )
         }
     }
 }
